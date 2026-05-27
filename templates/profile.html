@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-3">
+            <!-- PROFILE SIDEBAR -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="display-1 text-primary mb-3">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h5>{{ user.username }}</h5>
+                    <p class="text-muted small">{{ user.email }}</p>
+                    <hr>
+                    <p class="text-muted small">
+                        <i class="fas fa-calendar"></i> Member since<br>
+                        {{ user.created_at.strftime('%b %d, %Y') }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <!-- PROFILE TABS -->
+            <ul class="nav nav-tabs mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#profile" data-bs-toggle="tab">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#security" data-bs-toggle="tab">
+                        <i class="fas fa-lock"></i> Security
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#delete" data-bs-toggle="tab">
+                        <i class="fas fa-trash"></i> Delete Account
+                    </a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- PROFILE TAB -->
+                <div class="tab-pane fade show active" id="profile">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-primary text-white py-3">
+                            <h5 class="mb-0"><i class="fas fa-edit"></i> Edit Profile</h5>
+                        </div>
+                        <div class="card-body p-5">
+                            <form method="POST" action="{{ url_for('update_profile') }}">
+                                <!-- EMAIL -->
+                                <div class="mb-4">
+                                    <label for="email" class="form-label fw-bold">
+                                        <i class="fas fa-envelope"></i> Email Address
+                                    </label>
+                                    <input type="email" class="form-control form-control-lg" id="email" 
+                                           name="email" placeholder="your@email.com" value="{{ user.email }}">
+                                </div>
+
+                                <!-- CURRENT PASSWORD -->
+                                <div class="mb-4">
+                                    <label for="current_password" class="form-label fw-bold">
+                                        <i class="fas fa-lock"></i> Current Password (Required)
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" 
+                                           id="current_password" name="current_password" 
+                                           placeholder="Enter your current password" required>
+                                    <small class="text-muted">
+                                        Enter your current password to confirm changes
+                                    </small>
+                                </div>
+
+                                <!-- NEW PASSWORD -->
+                                <div class="mb-4">
+                                    <label for="new_password" class="form-label fw-bold">
+                                        <i class="fas fa-key"></i> New Password (Optional)
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" 
+                                           id="new_password" name="new_password" 
+                                           placeholder="Leave blank to keep current password">
+                                    <small class="text-muted">
+                                        Leave blank if you don't want to change your password
+                                    </small>
+                                </div>
+
+                                <!-- CONFIRM NEW PASSWORD -->
+                                <div class="mb-4">
+                                    <label for="confirm_password" class="form-label fw-bold">
+                                        <i class="fas fa-key"></i> Confirm New Password
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" 
+                                           id="confirm_password" name="confirm_password" 
+                                           placeholder="Re-enter new password">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECURITY TAB -->
+                <div class="tab-pane fade" id="security">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-success text-white py-3">
+                            <h5 class="mb-0"><i class="fas fa-shield-alt"></i> Security Settings</h5>
+                        </div>
+                        <div class="card-body p-5">
+                            <!-- PASSWORD STRENGTH -->
+                            <div class="mb-4">
+                                <h6><i class="fas fa-lock"></i> Password Strength</h6>
+                                <div class="alert alert-success">
+                                    <i class="fas fa-check-circle"></i> Your password is strong and secure
+                                </div>
+                            </div>
+
+                            <!-- ENCRYPTION INFO -->
+                            <div class="mb-4">
+                                <h6><i class="fas fa-crypt"></i> Encryption</h6>
+                                <p class="text-muted">
+                                    Your password is encrypted using <strong>bcrypt</strong>, 
+                                    an industry-standard password hashing algorithm. 
+                                    This means even our administrators cannot see your password.
+                                </p>
+                            </div>
+
+                            <hr>
+
+                            <!-- 2FA SECTION -->
+                            <div class="mb-4">
+                                <h6><i class="fas fa-mobile-alt"></i> Two-Factor Authentication</h6>
+                                <p class="text-muted">
+                                    Two-factor authentication adds an extra layer of security to your account.
+                                </p>
+
+                                {% if user.two_factor_enabled %}
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-check-circle"></i> 
+                                        Two-Factor Authentication is <strong>ENABLED</strong>
+                                    </div>
+                                    <a href="{{ url_for('disable_2fa') }}" class="btn btn-warning">
+                                        <i class="fas fa-times"></i> Disable 2FA
+                                    </a>
+                                {% else %}
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Two-Factor Authentication is currently <strong>DISABLED</strong>
+                                    </div>
+                                    <a href="{{ url_for('enable_2fa') }}" class="btn btn-success">
+                                        <i class="fas fa-check"></i> Enable 2FA
+                                    </a>
+                                {% endif %}
+                            </div>
+
+                            <hr>
+
+                            <!-- SECURITY TIPS -->
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-lightbulb"></i> Security Tips</h6>
+                                <ul class="mb-0 small">
+                                    <li>Change your password regularly</li>
+                                    <li>Never share your password with anyone</li>
+                                    <li>Use unique passwords for different accounts</li>
+                                    <li>Enable 2FA for additional security</li>
+                                    <li>Log out from other devices if you suspect suspicious activity</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DELETE ACCOUNT TAB -->
+                <div class="tab-pane fade" id="delete">
+                    <div class="card border-0 shadow-sm border-danger">
+                        <div class="card-header bg-danger text-white py-3">
+                            <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Delete Account</h5>
+                        </div>
+                        <div class="card-body p-5">
+                            <div class="alert alert-danger mb-4">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <strong>Warning!</strong> This action is permanent and cannot be undone.
+                            </div>
+
+                            <p class="text-muted mb-4">
+                                Deleting your account will:
+                            </p>
+                            <ul class="text-muted mb-4">
+                                <li>Remove all your account data permanently</li>
+                                <li>Cancel any active sessions</li>
+                                <li>Prevent you from logging in</li>
+                                <li>Cannot be restored</li>
+                            </ul>
+
+                            <form method="POST" action="{{ url_for('delete_account') }}">
+                                <div class="mb-4">
+                                    <label for="delete_password" class="form-label fw-bold">
+                                        <i class="fas fa-lock"></i> Enter Your Password to Confirm
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" 
+                                           id="delete_password" name="password" placeholder="Your password" required>
+                                </div>
+
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="confirmDelete" required>
+                                    <label class="form-check-label" for="confirmDelete">
+                                        I understand that this action is permanent and cannot be undone
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="btn btn-danger btn-lg" 
+                                        onclick="return confirm('Are you absolutely sure? This cannot be undone!')">
+                                    <i class="fas fa-trash"></i> Delete My Account Permanently
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.nav-tabs .nav-link {
+    color: #6c757d;
+    border: none;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #495057;
+    border-bottom-color: #667eea;
+}
+
+.nav-tabs .nav-link.active {
+    color: #667eea;
+    background: none;
+    border-bottom-color: #667eea;
+}
+</style>
+{% endblock %}

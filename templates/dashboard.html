@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5 bg-gradient">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2">
+                                <i class="fas fa-chart-line"></i> Welcome, {{ user.username }}! 👋
+                            </h2>
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-envelope"></i> Email: <strong>{{ user.email }}</strong>
+                            </p>
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-calendar"></i> Member since: <strong>{{ user.created_at.strftime('%B %d, %Y') }}</strong>
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="display-6 text-primary">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <small class="text-success">✓ Verified & Secure</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- QUICK ACTIONS -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="{{ url_for('profile') }}" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center">
+                            <span>
+                                <i class="fas fa-user-circle"></i> View Profile
+                            </span>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="{{ url_for('change_password') }}" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center">
+                            <span>
+                                <i class="fas fa-key"></i> Change Password
+                            </span>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="{{ url_for('profile') }}" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center">
+                            <span>
+                                <i class="fas fa-shield-alt"></i> Security Settings
+                            </span>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="{{ url_for('logout') }}" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center text-danger">
+                            <span>
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECURITY STATUS -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-success text-white py-3">
+                    <h5 class="mb-0"><i class="fas fa-lock"></i> Security Status</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Password Strength</span>
+                            <span class="badge bg-success">Secure</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-success" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Account Status</span>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Two-Factor Authentication</span>
+                            {% if user.two_factor_enabled %}
+                                <span class="badge bg-success">Enabled</span>
+                            {% else %}
+                                <span class="badge bg-warning">Disabled</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info alert-sm mb-0">
+                        <i class="fas fa-info-circle"></i>
+                        <small>
+                            Your account is protected with bcrypt password hashing and 
+                            SQL injection prevention.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECURITY FEATURES -->
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="feature-box p-4 text-center">
+                <div class="display-5 text-primary mb-3">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h6>Password Encryption</h6>
+                <small class="text-muted">Using bcrypt algorithm</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-box p-4 text-center">
+                <div class="display-5 text-success mb-3">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h6>SQL Injection Safe</h6>
+                <small class="text-muted">Using parameterized queries</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-box p-4 text-center">
+                <div class="display-5 text-warning mb-3">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h6>Session Management</h6>
+                <small class="text-muted">Secure session handling</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCOUNT INFO -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light py-3">
+                    <h5 class="mb-0"><i class="fas fa-info-circle"></i> Account Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p>
+                                <strong>Username:</strong><br>
+                                <code>{{ user.username }}</code>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p>
+                                <strong>Email:</strong><br>
+                                <code>{{ user.email }}</code>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p>
+                                <strong>Account Status:</strong><br>
+                                <span class="badge bg-success">Active</span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p>
+                                <strong>Member Since:</strong><br>
+                                {{ user.created_at.strftime('%A, %B %d, %Y at %H:%M') }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.feature-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.alert-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+code {
+    background: #f8f9fa;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-success text-white py-4 text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </h3>
+                    <p class="text-light mb-0 small mt-2">Join our secure platform</p>
+                </div>
+
+                <div class="card-body p-5">
+                    <form method="POST" action="{{ url_for('register') }}" class="needs-validation" novalidate>
+                        <!-- USERNAME -->
+                        <div class="mb-4">
+                            <label for="username" class="form-label fw-bold">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="username" 
+                                   name="username" placeholder="Choose a username" 
+                                   value="{{ request.form.get('username', '') }}" required>
+                            <small class="text-muted d-block mt-2">
+                                3-20 characters (letters, numbers, underscore only)
+                            </small>
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="mb-4">
+                            <label for="email" class="form-label fw-bold">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" class="form-control form-control-lg" id="email" 
+                                   name="email" placeholder="your@email.com" 
+                                   value="{{ request.form.get('email', '') }}" required>
+                            <small class="text-muted d-block mt-2">
+                                We'll never share your email with anyone else
+                            </small>
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-bold">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" class="form-control form-control-lg" id="password" 
+                                   name="password" placeholder="Create a strong password" required>
+                            <small class="text-muted d-block mt-2">
+                                <strong>Requirements:</strong><br>
+                                ✓ At least 8 characters<br>
+                                ✓ One uppercase letter (A-Z)<br>
+                                ✓ One lowercase letter (a-z)<br>
+                                ✓ One number (0-9)<br>
+                                ✓ One special character (!@#$%^&*)
+                            </small>
+                        </div>
+
+                        <!-- CONFIRM PASSWORD -->
+                        <div class="mb-4">
+                            <label for="confirm_password" class="form-label fw-bold">
+                                <i class="fas fa-lock"></i> Confirm Password
+                            </label>
+                            <input type="password" class="form-control form-control-lg" id="confirm_password" 
+                                   name="confirm_password" placeholder="Re-enter your password" required>
+                        </div>
+
+                        <!-- SECURITY CHECKBOX -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the Terms of Service and understand that my password 
+                                    will be encrypted using bcrypt
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- REGISTER BUTTON -->
+                        <button type="submit" class="btn btn-success btn-lg w-100 mb-3">
+                            <i class="fas fa-user-check"></i> Create Account
+                        </button>
+
+                        <!-- SECURITY INFO -->
+                        <div class="alert alert-info alert-sm" role="alert">
+                            <i class="fas fa-shield-alt"></i>
+                            <small>
+                                <strong>Your data is safe:</strong> Passwords are hashed with bcrypt and 
+                                never stored in plain text. We protect against SQL injection and XSS attacks.
+                            </small>
+                        </div>
+                    </form>
+
+                    <hr>
+
+                    <!-- LINKS -->
+                    <div class="text-center">
+                        <p class="mb-0">
+                            Already have an account?
+                            <a href="{{ url_for('login') }}" class="text-success fw-bold">
+                                Sign in here
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD FOOTER -->
+                <div class="card-footer bg-light py-3 text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-lock"></i> Secure Registration Process
+                    </small>
+                </div>
+            </div>
+
+            <!-- PASSWORD STRENGTH INDICATOR -->
+            <div class="alert alert-light mt-4 border" id="strengthIndicator" style="display:none;">
+                <small>
+                    <strong>Password Strength:</strong><br>
+                    <div id="strengthBar" class="progress mt-2" style="height: 5px;">
+                        <div id="strengthFill" class="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <span id="strengthText"></span>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.alert-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.form-control-lg {
+    border-radius: 0.5rem;
+    border: 2px solid #e9ecef;
+    transition: border-color 0.3s;
+}
+
+.form-control-lg:focus {
+    border-color: #198754;
+    box-shadow: none;
+}
+</style>
+
+<script>
+// Password strength indicator
+const passwordInput = document.getElementById('password');
+const strengthIndicator = document.getElementById('strengthIndicator');
+const strengthFill = document.getElementById('strengthFill');
+const strengthText = document.getElementById('strengthText');
+
+passwordInput.addEventListener('input', function() {
+    const password = this.value;
+    let strength = 0;
+    let text = '';
+
+    if (password.length >= 8) strength += 20;
+    if (/[A-Z]/.test(password)) strength += 20;
+    if (/[a-z]/.test(password)) strength += 20;
+    if (/\d/.test(password)) strength += 20;
+    if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength += 20;
+
+    if (strength > 0) {
+        strengthIndicator.style.display = 'block';
+        strengthFill.style.width = strength + '%';
+        
+        if (strength <= 40) {
+            strengthFill.className = 'progress-bar bg-danger';
+            text = 'Weak';
+        } else if (strength <= 60) {
+            strengthFill.className = 'progress-bar bg-warning';
+            text = 'Fair';
+        } else if (strength < 100) {
+            strengthFill.className = 'progress-bar bg-info';
+            text = 'Good';
+        } else {
+            strengthFill.className = 'progress-bar bg-success';
+            text = 'Strong';
+        }
+        
+        strengthText.textContent = text;
+    } else {
+        strengthIndicator.style.display = 'none';
+    }
+});
+
+// Form validation
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function(form) {
+            form.addEventListener('submit', function(event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+</script>
+{% endblock %}

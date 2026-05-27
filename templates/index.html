@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row align-items-center min-vh-75">
+        <!-- LEFT SIDE -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="hero-content">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-lock"></i> Secure Authentication
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Welcome to SecureAuth, the most secure login system with:
+                </p>
+                <ul class="list-unstyled feature-list mb-4">
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>Bcrypt Password Hashing</strong> - Military-grade encryption
+                    </li>
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>SQL Injection Protection</strong> - Safe database queries
+                    </li>
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>Session Management</strong> - Secure user sessions
+                    </li>
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>Input Validation</strong> - XSS attack prevention
+                    </li>
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>2FA Support</strong> - Optional two-factor authentication
+                    </li>
+                </ul>
+
+                <div class="d-flex gap-3">
+                    {% if 'user_id' not in session %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </a>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-chart-line"></i> Go to Dashboard
+                        </a>
+                        <a href="{{ url_for('profile') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg p-5 text-center hero-card">
+                <div class="display-1 text-primary mb-3">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2 class="mb-3">Trust & Security</h2>
+                <p class="text-muted mb-4">
+                    Your account is protected with industry-standard encryption and 
+                    multi-layered security measures to keep your data safe.
+                </p>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    All passwords are hashed using bcrypt and never stored in plain text.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECURITY FEATURES -->
+    <div class="row mt-5 pt-5 border-top">
+        <h2 class="text-center mb-5 fw-bold">
+            <i class="fas fa-cogs"></i> Security Features
+        </h2>
+
+        <div class="col-md-4 mb-4">
+            <div class="feature-card text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-key fa-3x text-primary"></i>
+                </div>
+                <h5>Strong Passwords</h5>
+                <p class="text-muted">
+                    Minimum 8 characters with uppercase, lowercase, numbers, and special characters required.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="feature-card text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-database fa-3x text-success"></i>
+                </div>
+                <h5>Protected Database</h5>
+                <p class="text-muted">
+                    Parameterized queries prevent SQL injection and other database attacks.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="feature-card text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-mobile-alt fa-3x text-warning"></i>
+                </div>
+                <h5>Two-Factor Auth</h5>
+                <p class="text-muted">
+                    Optional 2FA adds an extra layer of security to your account.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.feature-list li {
+    font-size: 1.1rem;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.feature-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white py-4 text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </h3>
+                    <p class="text-light mb-0 small mt-2">Access your secure account</p>
+                </div>
+
+                <div class="card-body p-5">
+                    <form method="POST" action="{{ url_for('login') }}" class="needs-validation" novalidate>
+                        <!-- USERNAME -->
+                        <div class="mb-4">
+                            <label for="username" class="form-label fw-bold">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="username" 
+                                   name="username" placeholder="Enter your username" 
+                                   value="{{ request.form.get('username', '') }}" required>
+                            <small class="text-muted d-block mt-2">
+                                Your username is case-sensitive
+                            </small>
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-bold">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" class="form-control form-control-lg" id="password" 
+                                   name="password" placeholder="Enter your password" required>
+                            <small class="text-muted d-block mt-2">
+                                Your password is encrypted and never stored in plain text
+                            </small>
+                        </div>
+
+                        <!-- REMEMBER ME -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                                <label class="form-check-label" for="remember">
+                                    Remember me on this device
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- LOGIN BUTTON -->
+                        <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                            <i class="fas fa-lock-open"></i> Sign In
+                        </button>
+
+                        <!-- SECURITY INFO -->
+                        <div class="alert alert-info alert-sm" role="alert">
+                            <i class="fas fa-shield-alt"></i>
+                            <small>
+                                <strong>Security Tip:</strong> Never share your password with anyone. 
+                                We will never ask for your password via email.
+                            </small>
+                        </div>
+                    </form>
+
+                    <hr>
+
+                    <!-- LINKS -->
+                    <div class="text-center">
+                        <p class="mb-2">
+                            Don't have an account?
+                            <a href="{{ url_for('register') }}" class="text-primary fw-bold">
+                                Create one now
+                            </a>
+                        </p>
+                        <p class="small text-muted mb-0">
+                            <a href="#" class="text-muted">Forgot password?</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD FOOTER -->
+                <div class="card-footer bg-light py-3 text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-lock"></i> Secure SSL Connection
+                    </small>
+                </div>
+            </div>
+
+            <!-- DEMO CREDENTIALS -->
+            <div class="alert alert-warning mt-4">
+                <strong><i class="fas fa-graduation-cap"></i> Demo Credentials:</strong><br>
+                <small>
+                    Try logging in with test credentials after creating an account.<br>
+                    This is for demonstration purposes only.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.alert-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.form-control-lg {
+    border-radius: 0.5rem;
+    border: 2px solid #e9ecef;
+    transition: border-color 0.3s;
+}
+
+.form-control-lg:focus {
+    border-color: #667eea;
+    box-shadow: none;
+}
+</style>
+
+<script>
+// Form validation
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function(form) {
+            form.addEventListener('submit', function(event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+</script>
+{% endblock %}
