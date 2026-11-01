@@ -19,6 +19,7 @@ import re
 from functools import wraps
 from datetime import timedelta
 import os
+import secrets
 
 # ============================================================================
 # FLASK APP INITIALIZATION
@@ -27,7 +28,8 @@ import os
 app = Flask(__name__)
 
 # Configuration
-app.config['SECRET_KEY'] = 'your-secret-key-change-this-in-production'
+# Set SECRET_KEY in the environment; the random fallback logs everyone out on restart.
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=7)
@@ -490,4 +492,4 @@ if __name__ == '__main__':
     print("🌐 Open browser and go to: http://localhost:5000")
     print("=" * 70 + "\n")
 
-    app.run(debug=True, host='localhost', port=5000)
+    app.run(debug=os.environ.get('FLASK_DEBUG') == '1', host='localhost', port=5000)
